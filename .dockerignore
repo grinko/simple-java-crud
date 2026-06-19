@@ -1,0 +1,9 @@
+.git
+.gitmodules
+.gitignore
+nbproject/private/
+build/
+dist/
+*.class
+*.log
+Book\ Managment.zip
