@@ -1,0 +1,7 @@
+.git
+.gitmodules
+.gitignore
+nbproject/private/
+build/
+dist/
+*.zip

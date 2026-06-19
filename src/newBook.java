@@ -271,8 +271,10 @@ private void setWindowSizeToScreenSize() {
      String Total_Pages=jTextField8.getText();
      try{
          Class.forName("com.mysql.jdbc.Driver");  
-        Connection con=DriverManager.getConnection(  
-        "jdbc:mysql://localhost:3306/book_management_db","root","Jenish@3116");
+        String dbUrl = System.getenv("DB_URL") != null ? System.getenv("DB_URL") : "jdbc:mysql://localhost:3306/book_management_db";
+        String dbUser = System.getenv("DB_USERNAME") != null ? System.getenv("DB_USERNAME") : "root";
+        String dbPassword = System.getenv("DB_PASSWORD") != null ? System.getenv("DB_PASSWORD") : "";
+        Connection con=DriverManager.getConnection(dbUrl, dbUser, dbPassword);
          Statement st=con.createStatement();
          st.executeUpdate("insert into books_info values('"+Book_id+"','"+Book_title+"','"+ Edition+"','"+Author+"','"+Published_by+"','"+Genre+"','"+Price_in_Rs+"','"+Total_Pages+"')");
          JOptionPane.showMessageDialog(null,"Updated"); 

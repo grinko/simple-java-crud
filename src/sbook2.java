@@ -11,9 +11,9 @@ import java.awt.Toolkit;
 
 public class sbook2 extends javax.swing.JFrame {
 
-    private final String DB_URL = "jdbc:mysql://localhost:3306/book_management_db";
-    private final String DB_USERNAME = "root";
-    private final String DB_PASSWORD = "Jenish@3116";
+    private final String DB_URL = System.getenv("DB_URL") != null ? System.getenv("DB_URL") : "jdbc:mysql://localhost:3306/book_management_db";
+    private final String DB_USERNAME = System.getenv("DB_USERNAME") != null ? System.getenv("DB_USERNAME") : "root";
+    private final String DB_PASSWORD = System.getenv("DB_PASSWORD") != null ? System.getenv("DB_PASSWORD") : "";
 
     /**
      * Creates new form BookSearchForm
